@@ -155,10 +155,10 @@ em{font-style:normal;color:#dcc183}
 .brand-hero-en:before,.brand-hero-en:after{content:"";width:75px;height:1px;background:linear-gradient(90deg,transparent,#c8a762)}
 .brand-hero-en:after{transform:rotate(180deg)}
 .brand-hero-slogan{font-size:clamp(24px,3.3vw,48px);font-weight:400;color:#efd392;line-height:1.9;letter-spacing:-1px}
-.brand-hero-scene{position:relative;max-width:1600px;margin:0 auto}
+.brand-hero-scene{position:relative}
 .brand-hero-scene:before{content:"";position:absolute;inset:0 0 auto;height:9%;background:linear-gradient(#03152e,transparent);pointer-events:none}
 .brand-hero-scene:after{content:"";position:absolute;inset:auto 0 0;height:12%;background:linear-gradient(transparent,#03152e);pointer-events:none}
-.brand-hero-scene img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.brand-hero-scene img{display:block;width:100%;height:var(--hero-height);object-fit:cover;object-position:center}
 .brand-hero-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0 24px;border-bottom:1px solid #b9985a60;color:#c9ae77;font-size:12px}
 .brand-hero-bottom a{display:flex;align-items:center;gap:24px}
 .brand-hero-bottom a:hover{color:#ffe1a0}
@@ -168,7 +168,7 @@ em{font-style:normal;color:#dcc183}
 .brand-hero-heading h1{font-size:clamp(30px,4.6vw,65px);text-shadow:0 2px 8px #000,0 0 28px #03152e}
 .brand-hero-en{margin-block:4px 12px;text-shadow:0 2px 6px #000}
 .brand-hero-slogan{font-size:clamp(23px,3.2vw,45px);text-shadow:0 2px 8px #000,0 0 22px #03152e}
-@media(max-width:640px){.brand-hero-scene img{height:500px;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}.brand-hero-scene .brand-hero-heading{inset:23% 4% auto;padding:18px 6px 24px}.brand-hero-heading h1{font-size:31px}.brand-hero-en{font-size:9px;letter-spacing:1.5px;margin-bottom:14px}.brand-hero-slogan{font-size:25px;max-width:330px;line-height:1.9}}
+@media(max-width:640px){.brand-hero-scene .brand-hero-heading{inset:23% 4% auto;padding:18px 6px 24px}.brand-hero-heading h1{font-size:31px}.brand-hero-en{font-size:9px;letter-spacing:1.5px;margin-bottom:14px}.brand-hero-slogan{font-size:25px;max-width:330px;line-height:1.9}}
 /* Homepage header follows the white brand bar and navy sector menu reference. */
 .fara-header{position:relative;background:#fff;color:#243d56;box-shadow:none;border-bottom:0}
 .fara-header .fara-mainbar{max-width:1536px;min-height:86px;padding:8px 32px}

@@ -126,7 +126,8 @@ function renderSector(s, i, base = '../') {
 <title>${title} | گروه بین‌المللی فرا</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${base}sector.css?v=3">
+<link rel="stylesheet" href="${base}hero-size.css">
+<link rel="stylesheet" href="${base}sector.css?v=4">
 <link rel="stylesheet" href="${base}navigation.css?v=1">
 <link rel="stylesheet" href="${base}footer.css?v=1">
 <link rel="stylesheet" href="${base}profile.css?v=${slugs[i] === 'mining' ? 2 : 1}">
@@ -139,7 +140,7 @@ ${renderHeader(base, isRoot ? 'logistics-home' : slug)}
 
 <main>
   <section class="sector-hero" aria-label="${title}">
-    <div class="sector-hero-media" style="background-image:url('${base}assets/${heroImage}')" role="img" aria-label="${shortTitles[i]}"></div>
+    <div class="sector-hero-media" role="img" aria-label="${shortTitles[i]}"><div class="sector-hero-photo" style="background-image:url('${base}assets/${heroImage}')"></div></div>
     <div class="sector-hero-inner">
       <div class="breadcrumb">
         <a href="${base}index.html">صفحه اصلی</a><span>/</span>

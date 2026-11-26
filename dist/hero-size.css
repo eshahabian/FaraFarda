@@ -1,0 +1,9 @@
+:root {
+  --hero-height: min(68svh, 640px);
+}
+
+@media (max-width: 680px) {
+  :root {
+    --hero-height: 620px;
+  }
+}

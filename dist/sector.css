@@ -40,22 +40,27 @@ img{display:block;max-width:100%;height:auto}
 
 /* Hero — full-bleed photo like Maersk Ocean Transport */
 .sector-hero{
-  position:relative;min-height:min(68svh,640px);
+  position:relative;min-height:var(--hero-height);
+  background:var(--navy);
   display:flex;align-items:flex-end;
   overflow:hidden;color:#fff;
 }
 .sector-hero-media{
+  position:absolute;inset:0 0 auto;height:var(--hero-height);
+  overflow:hidden;
+}
+.sector-hero-photo{
   position:absolute;inset:0;
   /* Source photos include a baked FA mark at top-left — crop it out */
   background-position:78% 55%;background-size:cover;background-repeat:no-repeat;
   transform:scale(1.04);
   animation:hero-drift 18s ease-in-out infinite alternate;
 }
-.sector-hero-media::before{
+.sector-hero-photo::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:radial-gradient(ellipse 55% 50% at 8% 6%,#021329 0%,transparent 70%);
 }
-.sector-hero-media::after{
+.sector-hero-photo::after{
   content:"";position:absolute;inset:0;z-index:1;
   background:
     linear-gradient(270deg,#021329f5 6%,#021329d6 36%,#02132955 66%,#02132930),
@@ -232,7 +237,6 @@ p{margin:0;font-size:14px;line-height:2.15;color:var(--muted)}
   .site-nav.open{display:flex}
   #menu{display:block}
   .header-cta{margin-right:auto;margin-left:10px;padding:9px 12px;font-size:11px;gap:8px}
-  .sector-hero{min-height:620px}
   .sector-hero-inner{padding:36px 6% 44px}
   .sector-hero h1{font-size:34px;max-width:none}
   .sector-hero .lead{font-size:13px}
@@ -243,7 +247,7 @@ p{margin:0;font-size:14px;line-height:2.15;color:var(--muted)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .sector-hero-media{animation:none}
+  .sector-hero-photo{animation:none}
   .related-grid a,.related-grid img{transition:none}
 }
 
