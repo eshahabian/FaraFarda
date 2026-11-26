@@ -127,7 +127,7 @@ function renderSector(s, i, base = '../') {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${base}hero-size.css">
-<link rel="stylesheet" href="${base}sector.css?v=4">
+<link rel="stylesheet" href="${base}sector.css?v=5">
 <link rel="stylesheet" href="${base}navigation.css?v=1">
 <link rel="stylesheet" href="${base}footer.css?v=1">
 <link rel="stylesheet" href="${base}profile.css?v=${slugs[i] === 'mining' ? 2 : 1}">

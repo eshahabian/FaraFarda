@@ -40,13 +40,13 @@ img{display:block;max-width:100%;height:auto}
 
 /* Hero — full-bleed photo like Maersk Ocean Transport */
 .sector-hero{
-  position:relative;min-height:var(--hero-height);
+  position:relative;height:var(--hero-height);
   background:var(--navy);
   display:flex;align-items:flex-end;
   overflow:hidden;color:#fff;
 }
 .sector-hero-media{
-  position:absolute;inset:0 0 auto;height:var(--hero-height);
+  position:absolute;inset:0;
   overflow:hidden;
 }
 .sector-hero-photo{
@@ -72,7 +72,8 @@ img{display:block;max-width:100%;height:auto}
 }
 .sector-hero-inner{
   position:relative;z-index:1;width:100%;
-  padding:48px 8% 56px;
+  max-height:100%;overflow:auto;
+  padding:clamp(16px,4svh,48px) 8% clamp(20px,5svh,56px);
   max-width:1200px;
 }
 .breadcrumb{
@@ -115,6 +116,11 @@ img{display:block;max-width:100%;height:auto}
 }
 .trust-row span::before{
   content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:0 0 auto;
+}
+@media (min-width:681px) and (max-height:920px){
+  .sector-hero h1{font-size:clamp(32px,min(4.6vw,6svh),62px);line-height:1.3}
+  .sector-hero .lead{margin-bottom:16px;line-height:1.8}
+  .sector-hero .breadcrumb,.sector-hero .sector-kicker,.sector-hero .hero-actions{margin-bottom:14px}
 }
 
 /* Sections */
