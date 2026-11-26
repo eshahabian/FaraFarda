@@ -91,7 +91,7 @@ function renderSector(s, i, base = '../') {
   const isRoot = base === '';
   const sectorPath = isRoot ? 'sectors/' : '';
   const activities = isRoot ? 'activities' : 'sectors';
-  const heroImage = isRoot ? 'translog-hero.jpg' : slug + '.webp';
+  const heroImage = isRoot ? 'translog-hero-1672x941.jpg' : slug + '.webp';
   const title = {
     logistics: 'حمل‌ونقل بین‌المللی، لجستیک و مدیریت زنجیره تأمین',
     agriculture: 'کشاورزی، کشت و صنعت و سرمایه‌گذاری‌های کشاورزی'
