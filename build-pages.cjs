@@ -94,8 +94,11 @@ function renderSector(s, i, base = '../') {
   const heroImage = isRoot ? 'translog-hero-1672x941.jpg' : slug + '.webp';
   const title = {
     logistics: 'حمل‌ونقل بین‌المللی، لجستیک و مدیریت زنجیره تأمین',
-    agriculture: 'کشاورزی، کشت و صنعت و سرمایه‌گذاری‌های کشاورزی'
+    agriculture: 'کشاورزی، کشت و صنعت'
   }[slugs[i]] || s[2];
+  const lead = slug === 'agriculture'
+    ? 'سرمایه‌گذاری در زراعت و باغداری، فرآوری و عرضه محصولات کشاورزی.'
+    : s[4];
   const profile = renderProfile(slug, base, activities);
   const next = (i + 1) % 7;
   const trust = features[i].map((f) => `<span>${f[0]}</span>`).join('');
@@ -152,7 +155,7 @@ ${renderHeader(base, isRoot ? 'logistics-home' : slug)}
         <span dir="ltr">${s[3]}</span>
       </div>
       <h1>${title}</h1>
-      <p class="lead">${s[4]}</p>
+      <p class="lead">${lead}</p>
       <div class="hero-actions">
         <a class="button" href="#start">آغاز گفت‌وگوی همکاری <span>↙</span></a>
         <a class="button-ghost" href="#${profile ? 'profile' : 'services'}">معرفی و شرح فعالیت‌ها</a>
