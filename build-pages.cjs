@@ -87,7 +87,10 @@ const questions = [
 fs.mkdirSync('dist/sectors', { recursive: true });
 
 sectors.forEach((s, i) => {
-  const title = i === 6 ? 'کشاورزی، کشت و صنعت و سرمایه‌گذاری‌های کشاورزی' : s[2];
+  const title = {
+    logistics: 'حمل‌ونقل بین‌المللی، لجستیک و مدیریت زنجیره تأمین',
+    agriculture: 'کشاورزی، کشت و صنعت و سرمایه‌گذاری‌های کشاورزی'
+  }[slugs[i]] || s[2];
   const profile = renderProfile(slugs[i]);
   const next = (i + 1) % 7;
   const trust = features[i].map((f) => `<span>${f[0]}</span>`).join('');
