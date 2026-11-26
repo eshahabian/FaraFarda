@@ -86,12 +86,17 @@ const questions = [
 
 fs.mkdirSync('dist/sectors', { recursive: true });
 
-sectors.forEach((s, i) => {
+function renderSector(s, i, base = '../') {
+  const slug = slugs[i];
+  const isRoot = base === '';
+  const sectorPath = isRoot ? 'sectors/' : '';
+  const activities = isRoot ? 'activities' : 'sectors';
+  const heroImage = isRoot ? 'translog-hero.jpg' : slug + '.webp';
   const title = {
     logistics: 'حمل‌ونقل بین‌المللی، لجستیک و مدیریت زنجیره تأمین',
     agriculture: 'کشاورزی، کشت و صنعت و سرمایه‌گذاری‌های کشاورزی'
   }[slugs[i]] || s[2];
-  const profile = renderProfile(slugs[i]);
+  const profile = renderProfile(slug, base, activities);
   const next = (i + 1) % 7;
   const trust = features[i].map((f) => `<span>${f[0]}</span>`).join('');
   const services = features[i]
@@ -107,7 +112,7 @@ sectors.forEach((s, i) => {
     .map((t, j) => {
       if (j === i) return '';
       const label = shortTitles[j];
-      return `<a href="${slugs[j]}.html"><span class="thumb"><img src="../assets/${slugs[j]}.webp" alt="${label}" width="840" height="472" loading="lazy" decoding="async"></span><strong>${label}</strong></a>`;
+      return `<a href="${sectorPath}${slugs[j]}.html"><span class="thumb"><img src="${base}assets/${slugs[j]}.webp" alt="${label}" width="840" height="472" loading="lazy" decoding="async"></span><strong>${label}</strong></a>`;
     })
     .join('');
 
@@ -121,24 +126,24 @@ sectors.forEach((s, i) => {
 <title>${title} | گروه بین‌المللی فرا</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../sector.css?v=3">
-<link rel="stylesheet" href="../navigation.css?v=1">
-<link rel="stylesheet" href="../footer.css?v=1">
-<link rel="stylesheet" href="../profile.css?v=${slugs[i] === 'mining' ? 2 : 1}">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
-<link rel="icon" href="../favicon.ico">
-<link rel="apple-touch-icon" href="../assets/favicon-180.png">
+<link rel="stylesheet" href="${base}sector.css?v=3">
+<link rel="stylesheet" href="${base}navigation.css?v=1">
+<link rel="stylesheet" href="${base}footer.css?v=1">
+<link rel="stylesheet" href="${base}profile.css?v=${slugs[i] === 'mining' ? 2 : 1}">
+<link rel="icon" type="image/png" sizes="32x32" href="${base}assets/favicon-32.png">
+<link rel="icon" href="${base}favicon.ico">
+<link rel="apple-touch-icon" href="${base}assets/favicon-180.png">
 </head>
 <body>
-${renderHeader('../', slugs[i])}
+${renderHeader(base, isRoot ? 'logistics-home' : slug)}
 
 <main>
   <section class="sector-hero" aria-label="${title}">
-    <div class="sector-hero-media" style="background-image:url('../assets/${slugs[i]}.webp')" role="img" aria-label="${shortTitles[i]}"></div>
+    <div class="sector-hero-media" style="background-image:url('${base}assets/${heroImage}')" role="img" aria-label="${shortTitles[i]}"></div>
     <div class="sector-hero-inner">
       <div class="breadcrumb">
-        <a href="../index.html">صفحه اصلی</a><span>/</span>
-        <a href="../index.html#sectors">حوزه‌های فعالیت</a><span>/</span>
+        <a href="${base}index.html">صفحه اصلی</a><span>/</span>
+        <a href="${base}index.html#${activities}">حوزه‌های فعالیت</a><span>/</span>
         <span>${s[0]}</span>
       </div>
       <div class="sector-kicker">
@@ -162,7 +167,7 @@ ${renderHeader('../', slugs[i])}
       <p>${intros[i]}</p>
     </div>
     <figure class="intro-figure">
-      <img src="../assets/${slugs[i]}.webp" alt="${shortTitles[i]}" width="1200" height="900" loading="lazy" decoding="async">
+      <img src="${base}assets/${slugs[i]}.webp" alt="${shortTitles[i]}" width="1200" height="900" loading="lazy" decoding="async">
       <figcaption class="intro-caption">${shortTitles[i]} · گروه بین‌المللی فرا</figcaption>
     </figure>
   </section>
@@ -185,19 +190,27 @@ ${renderHeader('../', slugs[i])}
     <ol>${qs}</ol>
   </section>
 
-  <section class="section sector-related">
+  <section class="section sector-related"${isRoot ? ' id="sectors"' : ''}>
     <div class="section-label">دیگر حوزه‌های فعالیت فرا</div>
     <div class="related-grid">${related}</div>
-    <a class="detail-next" href="${slugs[next]}.html">حوزه بعدی: ${sectors[next][2]} ←</a>
+    <a class="detail-next" href="${sectorPath}${slugs[next]}.html">حوزه بعدی: ${sectors[next][2]} ←</a>
   </section>
 </main>
 
-${renderFooter('../')}
-<script src="../navigation.js" defer></script>
+${renderFooter(base)}
+<script src="${base}navigation.js" defer></script>
 </body>
 </html>`;
 
-  fs.writeFileSync(`dist/sectors/${slugs[i]}.html`, applyPageEdits(html, slugs[i]));
+  return applyPageEdits(html, slug);
+}
+
+sectors.forEach((sector, i) => {
+  const slug = slugs[i];
+  fs.writeFileSync(`dist/sectors/${slug}.html`, renderSector(sector, i));
+  if (slug === 'logistics') {
+    fs.writeFileSync('dist/logistics.html', renderSector(sector, i, ''));
+  }
 });
 
 console.log('Generated 7 sector pages (Maersk-inspired).');
