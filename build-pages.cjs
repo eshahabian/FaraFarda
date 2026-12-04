@@ -132,7 +132,7 @@ function renderSector(s, i, base = '../') {
 <link rel="stylesheet" href="${base}hero-size.css">
 <link rel="stylesheet" href="${base}sector.css?v=5">
 <link rel="stylesheet" href="${base}navigation.css?v=1">
-<link rel="stylesheet" href="${base}footer.css?v=1">
+<link rel="stylesheet" href="${base}footer.css?v=2">
 <link rel="stylesheet" href="${base}profile.css?v=${slugs[i] === 'mining' ? 2 : 1}">
 <link rel="icon" type="image/png" sizes="32x32" href="${base}assets/favicon-32.png">
 <link rel="icon" href="${base}favicon.ico">

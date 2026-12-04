@@ -6,6 +6,7 @@ $run=function($file)use($root,$prefix){$_SERVER['SCRIPT_NAME']=$prefix.'/fara-ad
 if($path==='/fara-admin'||$path==='/fara-admin/'){$run('index.php');return true;}
 if(preg_match('~^/fara-admin/(api|index|design|sitemap|preview|render|media)\.php$~D',$path,$m)){$run($m[1].'.php');return true;}
 if($path==='/sitemap.xml'){$run('sitemap.php');return true;}
+if($path==='/contact.php'){require $root.'/contact.php';return true;}
 if(preg_match('~^/fara-admin/(?:core|design-core|config)\.php|^/fara-admin/site\.json~',$path)){http_response_code(403);return true;}
 if($path==='/'||$path==='/index.html'||preg_match('~^/(?:sectors|pages)/[a-z0-9-]+\.html$~D',$path)){$_GET['page']=$path==='/'?'index.html':ltrim($path,'/');$run('render.php');return true;}
 if(preg_match('~^/assets/[^/]+\.(png|jpe?g|webp)$~i',$path)){$_GET['asset']=ltrim($path,'/');$run('media.php');return true;}
