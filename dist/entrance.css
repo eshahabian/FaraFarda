@@ -75,9 +75,9 @@ em{font-style:normal;color:#dcc183}
 .home-footer{background:#021121;border-top:1px solid #d6b47140}
 .footer-main{padding:60px 0;display:grid;grid-template-columns:1.3fr .8fr 1.4fr;gap:65px}
 .footer-brand p{color:#d6b471;margin:20px 0 5px;font-size:13px}
-.footer-brand>span{font-size:11px;color:#8e9daf}
-.footer-main .footer-brand>a.fara-contact-open{margin-top:14px;color:#d6b471}
-.footer-main .footer-brand>a.fara-contact-open:hover{color:#f2d78f}
+.footer-brand>span{display:block;font-size:11px;color:#8e9daf}
+.footer-main .footer-brand>a.fara-contact-open{display:inline-flex;align-items:center;justify-content:center;gap:18px;width:auto;border:1px solid #d3e7f4;border-radius:28px;padding:5px 24px;margin-top:14px;min-height:36px;font-size:12px;color:#fff;background:#062c4740;text-decoration:none}
+.footer-main .footer-brand>a.fara-contact-open:hover{color:#fff;background:#ffffff1a}
 .footer-main h2{font-size:13px;font-weight:400;color:#d6b471;margin:10px 0 20px}
 .footer-main>div>a:not(.brand){display:block;font-size:11px;color:#a9b8c9;margin:7px 0}
 .footer-main>div>a:hover{color:#f2d78f}
