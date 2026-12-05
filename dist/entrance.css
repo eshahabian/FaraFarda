@@ -76,6 +76,8 @@ em{font-style:normal;color:#dcc183}
 .footer-main{padding:60px 0;display:grid;grid-template-columns:1.3fr .8fr 1.4fr;gap:65px}
 .footer-brand p{color:#d6b471;margin:20px 0 5px;font-size:13px}
 .footer-brand>span{font-size:11px;color:#8e9daf}
+.footer-main .footer-brand>a.fara-contact-open{margin-top:14px;color:#d6b471}
+.footer-main .footer-brand>a.fara-contact-open:hover{color:#f2d78f}
 .footer-main h2{font-size:13px;font-weight:400;color:#d6b471;margin:10px 0 20px}
 .footer-main>div>a:not(.brand){display:block;font-size:11px;color:#a9b8c9;margin:7px 0}
 .footer-main>div>a:hover{color:#f2d78f}
